@@ -39,7 +39,6 @@ app.use(cors());
 
 const origins = (process.env.FRONTEND_URL || '').split(',').map(s => s.trim()).filter(Boolean);
 app.use(cors({ origin: origins.length ? origins : true }));
-origin/blog
 app.use(express.json({ limit: '1mb' }));
 
 /* ---------- helpers ---------- */
