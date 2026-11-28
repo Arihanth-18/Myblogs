@@ -32,15 +32,14 @@ const store = dbUrl
 
 const app = express();
 app.set('trust proxy', 1);
-<<<<<<< HEAD
 // Any website may call the API. This is safe because nothing relies on cookies: every admin action
 // needs the secret Bearer token, and public data is public anyway. (This also means a wrong or changed
 // frontend address in your hosting settings can no longer break the site with CORS errors.)
 app.use(cors());
-=======
+
 const origins = (process.env.FRONTEND_URL || '').split(',').map(s => s.trim()).filter(Boolean);
 app.use(cors({ origin: origins.length ? origins : true }));
->>>>>>> origin/blog
+origin/blog
 app.use(express.json({ limit: '1mb' }));
 
 /* ---------- helpers ---------- */
@@ -132,12 +131,10 @@ function loginLimiter(req, res, next) {
   next();
 }
 
-<<<<<<< HEAD
 // Cheap keep-alive target for uptime monitors (does not touch the database).
 app.get('/api/ping', (_req, res) => res.type('text/plain').send('ok'));
 
-=======
->>>>>>> origin/blog
+origin/blog
 app.get('/api/health', wrap(async (_req, res) => {
   try { await store.ping(); res.json({ status: 'ok', storage: store.kind }); }
   catch { res.status(503).json({ status: 'error', storage: store.kind }); }
