@@ -1,12 +1,8 @@
 import axios from 'axios';
 
-<<<<<<< HEAD
 // VITE_API_URL may be given with or without the trailing "/api" (and with or without a final slash).
 const rawApi = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '');
 export const API = /\/api$/.test(rawApi) ? rawApi : `${rawApi}/api`;
-=======
-export const API = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
->>>>>>> origin/blog
 export const RSS_URL = `${API.replace(/\/api$/, '')}/rss.xml`;
 const TOKEN_KEY = 'musings_token';
 
@@ -20,7 +16,6 @@ api.interceptors.request.use(config => {
   return config;
 });
 
-<<<<<<< HEAD
 // If the API address is wrong (e.g. VITE_API_URL missing), the host answers with the website's HTML page.
 // Treat that as an error instead of letting the app crash on unexpected data.
 api.interceptors.response.use(res => {
@@ -30,8 +25,6 @@ api.interceptors.response.use(res => {
   return res;
 });
 
-=======
->>>>>>> origin/blog
 export const errMsg = (e, fallback) => e?.response?.data?.error || fallback;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
