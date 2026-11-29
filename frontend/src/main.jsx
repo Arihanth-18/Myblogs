@@ -14,11 +14,8 @@ createRoot(document.getElementById('root')).render(
           <Route path="/" element={<Home />} />
           <Route path="/musings" element={<Musings />} />
           <Route path="/musings/:slug" element={<EntryPage />} />
-<<<<<<< HEAD
           <Route path="/insights" element={<Musings />} />
           <Route path="/insights/:slug" element={<EntryPage />} />
-=======
->>>>>>> origin/blog
           <Route path="/tags" element={<Tags />} />
           <Route path="/tags/:tag" element={<TagPage />} />
           <Route path="/admin" element={<Login />} />
