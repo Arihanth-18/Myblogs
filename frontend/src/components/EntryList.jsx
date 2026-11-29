@@ -19,7 +19,6 @@ export default function EntryList({ entries }) {
               </h2>
               {e.url && <div className="entry-source">{hostOf(e.url)}</div>}
               {e.description && <p className="entry-desc"><Rich text={e.description} /></p>}
-              {e.description && <p className="entry-desc">{e.description}</p>}
               {e.tags.length > 0 && (
                 <div className="entry-tags">
                   {e.tags.map(t => <Link key={t} to={`/tags/${encodeURIComponent(t)}`}>#{t}</Link>)}
