@@ -3,10 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api, errMsg, getToken, setToken } from '../api.js';
 import { Avatar } from '../components/Layout.jsx';
 import { useSettings } from '../settings.jsx';
-<<<<<<< HEAD
+
 import RichField from '../components/RichField.jsx';
-=======
->>>>>>> origin/blog
 
 /* ---------------- Login ---------------- */
 export function Login() {
@@ -144,17 +142,14 @@ function EntriesTab({ flash }) {
           <label>Title *<input value={form.title} onChange={e => set({ title: e.target.value })} required placeholder="History may not repeat itself, but it often rhymes" /></label>
           <label>Link (optional)<input type="url" value={form.url} onChange={e => set({ url: e.target.value })} placeholder="https://x.com/..." />
             <small>If set, the title links to this address and its domain is shown under the title.</small></label>
-<<<<<<< HEAD
           <RichField label="Description" rows={3} value={form.description} onChange={v => set({ description: v })} placeholder="A line or two shown under the title" />
           <label>Tags<TagInput value={form.tags} onChange={tags => set({ tags })} suggestions={tags} /></label>
           <label>Date<input type="date" value={form.date} onChange={e => set({ date: e.target.value })} /></label>
           <RichField tall label="Full text (optional)" rows={8} value={form.content} onChange={v => set({ content: v })} placeholder="Write a longer note. If filled in, the entry gets its own page." hint="Select text and use B / I / link buttons. Blank line = new paragraph." />
-=======
           <label>Description<textarea rows="3" value={form.description} onChange={e => set({ description: e.target.value })} placeholder="A line or two shown under the title" /></label>
           <label>Tags<TagInput value={form.tags} onChange={tags => set({ tags })} suggestions={tags} /></label>
           <label>Date<input type="date" value={form.date} onChange={e => set({ date: e.target.value })} /></label>
           <label>Full text (optional)<textarea className="tall" rows="8" value={form.content} onChange={e => set({ content: e.target.value })} placeholder="Write a longer note. If filled in, the entry gets its own page." /></label>
->>>>>>> origin/blog
           <label>URL slug (optional)<input value={form.slug} onChange={e => set({ slug: e.target.value })} placeholder="auto-generated from the title" /></label>
           <label className="check"><input type="checkbox" checked={form.published} onChange={e => set({ published: e.target.checked })} /> Published (uncheck to keep as a draft)</label>
           <button className="btn primary">{editing ? 'Save changes' : 'Add entry'}</button>
@@ -255,15 +250,12 @@ function ProfileTab({ draft, setDraft, save, flash }) {
         <label>Name<input value={draft.site_name} onChange={e => set({ site_name: e.target.value })} required maxLength={120} /></label>
         <label>Tagline (shown under your name)<input value={draft.tagline} onChange={e => set({ tagline: e.target.value })} maxLength={300} /></label>
         <label>Page title<input value={draft.page_title} onChange={e => set({ page_title: e.target.value })} required maxLength={120} /><small>The big heading on the list page, e.g. “Musings”.</small></label>
-<<<<<<< HEAD
         <RichField label="Page description" rows={3} value={draft.page_description} onChange={v => set({ page_description: v })} />
         <label className="check"><input type="checkbox" checked={draft.show_tags_link} onChange={e => set({ show_tags_link: e.target.checked })} /> Add “Browse by tags.” after the description</label>
         <RichField tall label="Home page intro (optional)" rows={5} value={draft.home_text} onChange={v => set({ home_text: v })} placeholder="A few paragraphs about you. Blank line = new paragraph." />
-=======
         <label>Page description<textarea rows="3" value={draft.page_description} onChange={e => set({ page_description: e.target.value })} maxLength={1000} /></label>
         <label className="check"><input type="checkbox" checked={draft.show_tags_link} onChange={e => set({ show_tags_link: e.target.checked })} /> Add “Browse by tags.” after the description</label>
         <label>Home page intro (optional)<textarea rows="5" value={draft.home_text} onChange={e => set({ home_text: e.target.value })} placeholder="A few paragraphs about you. Separate paragraphs with a blank line." /></label>
->>>>>>> origin/blog
         <button className="btn primary">Save profile</button>
       </form>
     </section>
