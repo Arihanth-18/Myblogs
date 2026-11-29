@@ -1,9 +1,6 @@
 import { Link } from 'react-router-dom';
 import { dateParts, hostOf } from '../api.js';
-<<<<<<< HEAD
 import Rich from './Rich.jsx';
-=======
->>>>>>> origin/blog
 
 export default function EntryList({ entries }) {
   return (
@@ -21,11 +18,8 @@ export default function EntryList({ entries }) {
                   : e.has_content ? <Link to={internal}>{e.title}</Link> : <span className="plain">{e.title}</span>}
               </h2>
               {e.url && <div className="entry-source">{hostOf(e.url)}</div>}
-<<<<<<< HEAD
               {e.description && <p className="entry-desc"><Rich text={e.description} /></p>}
-=======
               {e.description && <p className="entry-desc">{e.description}</p>}
->>>>>>> origin/blog
               {e.tags.length > 0 && (
                 <div className="entry-tags">
                   {e.tags.map(t => <Link key={t} to={`/tags/${encodeURIComponent(t)}`}>#{t}</Link>)}
