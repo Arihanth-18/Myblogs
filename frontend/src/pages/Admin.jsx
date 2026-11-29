@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api, errMsg, getToken, setToken } from '../api.js';
 import { Avatar } from '../components/Layout.jsx';
 import { useSettings } from '../settings.jsx';
-
 import RichField from '../components/RichField.jsx';
 
 /* ---------------- Login ---------------- */
